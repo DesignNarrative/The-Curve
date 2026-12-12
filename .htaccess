@@ -1,0 +1,22 @@
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Prevent re-evaluating internal error subrequests
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+
+  # Never block homepage, SSL ACME challenges, or valid website pages/assets
+  RewriteCond %{REQUEST_URI} !^/$
+  RewriteCond %{REQUEST_URI} !^/\.well-known/ [NC]
+  RewriteCond %{REQUEST_URI} !^/(index\.html|thank-you\.html|privacy-policy\.html|terms-and-conditions\.html|mdoc-lead\.php|sitemap\.xml|robots\.txt|The-Curve-Brochure\.pdf|MahaRERA(%20|\s)QR\.png|favicon\.ico)$ [NC]
+  RewriteCond %{REQUEST_URI} !^/(css|fonts|images|images(%20|\s)vedios|js)/ [NC]
+
+  # Only trigger if the path is not a real file, directory, or symlink on disk
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !-l
+
+  # Permanently remove (410 Gone) legacy deleted/spam URLs from search indexes
+  RewriteRule ^ - [G,L]
+</IfModule>

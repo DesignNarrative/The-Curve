@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /mdoc-lead.php
+
+Sitemap: https://thecurvevirar.com/sitemap.xml
