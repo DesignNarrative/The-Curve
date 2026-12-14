@@ -985,6 +985,23 @@ button{cursor:pointer;font-family:'Jost',sans-serif;border:none;outline:none}
 }
 .f-input::placeholder{color:var(--muted);opacity:0.75}
 .f-note{font-size:0.86rem;color:var(--muted);margin:16px 0 24px;line-height:1.7}
+select.f-input{
+  -webkit-appearance:none;-moz-appearance:none;appearance:none;cursor:pointer;
+  padding-right:48px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23B8902A' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat:no-repeat;background-position:right 18px center;background-size:16px;
+}
+select.f-input:invalid,select.f-input.is-empty{color:var(--muted)}
+select.f-input option{color:var(--dark-text)}
+textarea.f-input{resize:none;min-height:76px;line-height:1.5;display:block}
+.modal-in .f-group{margin-bottom:13px}
+.modal-in .f-input{padding:13px 18px}
+.modal-in select.f-input{padding-right:46px}
+.modal-in .f-note{margin:12px 0 18px;font-size:0.82rem}
+.f-hp{position:absolute !important;left:-9999px !important;top:auto !important;width:1px !important;height:1px !important;overflow:hidden !important;opacity:0 !important}
+.f-input.is-invalid{border-color:#C0392B;box-shadow:0 0 0 3px rgba(192,57,43,0.12)}
+.f-error{display:none;color:#C0392B;font-size:0.88rem;font-weight:500;margin:-4px 0 14px;line-height:1.5}
+.f-error.show{display:block}
 .f-submit.btn-3d-gold{
   width:100%;
   justify-content:center;
@@ -1115,6 +1132,35 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
 @keyframes waPing{0%{transform:scale(1);opacity:0.6}100%{transform:scale(1.9);opacity:0}}
 
 /* ══════════════════════════════════════════════════
+   CALL NOW FLOAT (above WhatsApp)
+══════════════════════════════════════════════════ */
+.call-btn{
+  position:fixed;bottom:98px;right:28px;z-index:900;
+  width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(180deg,#FDF0D0 0%,#F2D18A 50%,#D8B263 100%);
+  border:1px solid #C9A454;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 22px rgba(216,178,99,0.55);transition:transform 0.3s,box-shadow 0.3s;
+  text-decoration:none;
+}
+.call-btn::before{content:'';position:absolute;inset:0;border-radius:50%;background:#F2D18A;animation:waPing 2.2s ease-out infinite;animation-delay:0.6s}
+.call-btn:hover{transform:scale(1.1);box-shadow:0 8px 34px rgba(216,178,99,0.7)}
+.call-btn svg{position:relative;z-index:1;transform-origin:50% 50%;animation:callRing 2.4s ease-in-out infinite}
+.call-btn-label{
+  position:absolute;right:68px;top:50%;transform:translateY(-50%);
+  background:#1C1410;color:#F5D285;font-size:0.78rem;font-weight:600;letter-spacing:0.06em;
+  padding:7px 12px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 0.25s;
+}
+@media(hover:hover){.call-btn:hover .call-btn-label{opacity:1}}
+@keyframes callRing{
+  0%,60%,100%{transform:rotate(0)}
+  10%,30%{transform:rotate(-16deg)}
+  20%,40%{transform:rotate(16deg)}
+  50%{transform:rotate(0)}
+}
+@media(prefers-reduced-motion:reduce){.call-btn svg,.call-btn::before{animation:none}}
+
+/* ══════════════════════════════════════════════════
    MODAL
 ══════════════════════════════════════════════════ */
 .modal-ov{position:fixed;inset:0;background:rgba(28,20,16,0.7);z-index:9990;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity 0.4s,visibility 0.4s;backdrop-filter:blur(6px)}
@@ -1142,7 +1188,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
   z-index:10;
 }
 .modal-cls:hover{border-color:var(--gold);color:var(--gold);transform:scale(1.1);background:var(--gold-pale)}
-.modal-in{padding:48px 44px}
+.modal-in{padding:36px 40px}
 .modal-ttl{
   font-family:var(--font-serif);
   font-size:clamp(2.3rem, 3.6vw, 3.1rem);
@@ -1159,7 +1205,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
   text-transform:uppercase;
   color:var(--gold);
   display:block;
-  margin-bottom:30px;
+  margin-bottom:20px;
 }
 .modal-ok{display:none;text-align:center;flex-direction:column;align-items:center;gap:14px;padding:20px 0}
 .modal-ok.show{display:flex}
@@ -1781,6 +1827,17 @@ src="https://www.facebook.com/tr?id=1821401865731380&ev=PageView&noscript=1"
         <div class="f-group"><input type="text" class="f-input" id="c-name" placeholder="Full Name" required autocomplete="name"/></div>
         <div class="f-group"><input type="email" class="f-input" id="c-email" placeholder="Your Email" autocomplete="email"/></div>
         <div class="f-group"><input type="tel" class="f-input" id="c-phone" placeholder="Phone Number" required autocomplete="tel"/></div>
+        <div class="f-group">
+          <select class="f-input is-empty" id="c-config" aria-label="Interested in configuration (optional)">
+            <option value="" selected>Interested In — Configuration (Optional)</option>
+            <option value="2 BHK">2 BHK</option>
+            <option value="3 BHK Classic">3 BHK Classic</option>
+            <option value="3 BHK Premium">3 BHK Premium</option>
+          </select>
+        </div>
+        <div class="f-group"><textarea class="f-input" id="c-message" rows="2" maxlength="300" placeholder="Message (Optional)"></textarea></div>
+        <input type="text" class="f-hp" id="c-hp" name="alt_contact_ref" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+        <p class="f-error" id="c-error" role="alert"></p>
         <p class="f-note">By submitting your personal information, you agree to our Privacy Policy and Terms &amp; Conditions.*</p>
         <button type="submit" class="btn-3d-gold f-submit">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="margin-right:8px;"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
@@ -1962,6 +2019,12 @@ src="https://www.facebook.com/tr?id=1821401865731380&ev=PageView&noscript=1"
   </div>
 </footer>
 
+<!-- ═══════════════════ CALL NOW FLOAT ═══════════════════ -->
+<a href="tel:+919730700667" class="call-btn" aria-label="Call Now: +91 97307 00667" title="Call Now: +91 97307 00667">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="#1C1410" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg>
+  <span class="call-btn-label">Call Now</span>
+</a>
+
 <!-- ═══════════════════ WHATSAPP FLOAT ═══════════════════ -->
 <a href="https://api.whatsapp.com/send/?phone=919730700667&text&type=phone_number&app_absent=0" target="_blank" rel="noopener" class="wa-btn" aria-label="Chat on WhatsApp">
   <svg width="26" height="26" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.18-.008-.382-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zm-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884zm8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -1981,6 +2044,19 @@ src="https://www.facebook.com/tr?id=1821401865731380&ev=PageView&noscript=1"
           <div class="f-group">
             <input type="tel" class="f-input" id="m-phone" placeholder="Phone Number" required autocomplete="tel"/>
           </div>
+          <div class="f-group">
+            <select class="f-input is-empty" id="m-config" aria-label="Interested in configuration (optional)">
+              <option value="" selected>Interested In — Configuration (Optional)</option>
+              <option value="2 BHK">2 BHK</option>
+              <option value="3 BHK Classic">3 BHK Classic</option>
+              <option value="3 BHK Premium">3 BHK Premium</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <textarea class="f-input" id="m-message" rows="2" maxlength="300" placeholder="Message (Optional)"></textarea>
+          </div>
+          <input type="text" class="f-hp" id="m-hp" name="alt_contact_ref" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+          <p class="f-error" id="m-error" role="alert"></p>
           <p class="f-note">By submitting your personal information, you agree to our Privacy Policy and Terms &amp; Conditions.*</p>
           <button type="submit" class="btn-3d-gold f-submit">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="margin-right:8px;"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
@@ -2220,7 +2296,8 @@ if (devStats) cntObs.observe(devStats);
 /* ── MODAL ── */
 let pendingBrochureDownload = false;
 const modalOv = document.getElementById('modal-ov'), modalCls = document.getElementById('modal-cls');
-const openModal = () => { modalOv.classList.add('open'); document.body.style.overflow='hidden'; };
+let modalOpenedAt = Date.now();
+const openModal = () => { modalOpenedAt = Date.now(); modalOv.classList.add('open'); document.body.style.overflow='hidden'; };
 const closeModal = () => { 
   modalOv.classList.remove('open'); 
   document.body.style.overflow=''; 
@@ -2231,11 +2308,24 @@ const closeModal = () => {
   }, 350);
 };
 
+const prefillModalConfigFromTab = () => {
+  const sel = document.getElementById('m-config');
+  const activeTab = document.querySelector('.fp-tab.active');
+  if (sel && !sel.value && activeTab) {
+    const val = activeTab.textContent.trim();
+    if (['2 BHK','3 BHK Classic','3 BHK Premium'].includes(val)) {
+      sel.value = val;
+      sel.classList.remove('is-empty');
+    }
+  }
+};
+
 ['nav-enq-btn','nav-mob-enq-btn','hero-enq-btn','dev-enq-btn','mob-enq-btn','dev-brochure','dev-know-more','hero-offer-btn','fp-know-more','fp-blur-overlay'].forEach(id => {
   const el = document.getElementById(id);
   if (el) el.addEventListener('click', e => { 
     e.preventDefault(); 
     pendingBrochureDownload = false; 
+    if (id === 'fp-know-more' || id === 'fp-blur-overlay') prefillModalConfigFromTab();
     openModal(); 
   });
 });
@@ -2245,6 +2335,7 @@ if (fpBrochureBtn) {
   fpBrochureBtn.addEventListener('click', e => {
     e.preventDefault();
     pendingBrochureDownload = true;
+    prefillModalConfigFromTab();
     openModal();
   });
 }
@@ -2271,8 +2362,96 @@ if (document.readyState === 'complete') {
   window.addEventListener('load', triggerAutoPopup);
 }
 
+/* ── LEAD VALIDATION (junk-lead protection) ── */
+const pageLoadedAt = Date.now();
+const LeadGuard = {
+  /* Normalise an Indian mobile: strips spaces/symbols and +91 / 0091 / 091 / 0 prefixes */
+  cleanPhone(raw) {
+    let d = String(raw || '').replace(/\D/g, '');
+    if (d.length === 14 && d.startsWith('0091')) d = d.slice(4);
+    else if (d.length === 13 && d.startsWith('091')) d = d.slice(3);
+    else if (d.length === 12 && d.startsWith('91')) d = d.slice(2);
+    else if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
+    return d;
+  },
+  validPhone(d) {
+    if (!/^[6-9]\d{9}$/.test(d)) return false;
+    if (/^(\d)\1{9}$/.test(d)) return false; /* all 10 identical digits */
+    if (/(\d)\1{7,}/.test(d)) return false; /* 8+ consecutive identical digits */
+    if (/^(\d{2})\1{4}$/.test(d)) return false; /* 2-digit pair repeated 5x e.g. 9898989898 */
+    if ('01234567890123456789'.includes(d) || '98765432109876543210'.includes(d)) return false;
+    if (['9123456789','9123456780','9999900000','9999911111','9876500000','9000011111'].includes(d)) return false;
+    return true;
+  },
+  validName(raw) {
+    const n = String(raw || '').trim().replace(/\s+/g, ' ');
+    if (n.length < 2 || n.length > 60) return false;
+    if (!/^[\p{L}][\p{L}\p{M} .'\-]*$/u.test(n)) return false;
+    if (/(https?:\/\/|www\.|\.(com|net|org|xyz|top|ru|info|biz)\b)/i.test(n)) return false;
+    const letters = n.replace(/[^\p{L}\p{M}]/gu, '');
+    if (letters.length < 2) return false;
+    if (/(.)\1{3,}/iu.test(letters)) return false;
+    if (/^[A-Za-z]+$/.test(letters) && letters.length >= 4 && !/[aeiouy]/i.test(letters)) return false;
+    const bad = ['test','testing','asdf','asdfg','asdfgh','asdfghjkl','qwerty','qwertyuiop','qwe','abc','abcd','abcdef','xyz','fake','demo','dummy','none','null','name','sample','user','admin','xxx','nil','na','no','yes','ok','hi','hello'];
+    if (bad.includes(letters.toLowerCase())) return false;
+    return true;
+  },
+  validEmail(e) {
+    if (!e) return true; /* optional */
+    if (e.length > 100 || !/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(e)) return false;
+    const lower = e.toLowerCase();
+    const badEmails = ['test@test.com','abc@abc.com','asdf@asdf.com','a@a.com','123@123.com','fake@fake.com','example@example.com','no@email.com','none@none.com','demo@demo.com'];
+    if (badEmails.includes(lower)) return false;
+    return true;
+  },
+  validMessage(m) {
+    if (!m) return true; /* optional */
+    if (m.length > 300) return false;
+    if (/(https?:\/\/|www\.|[a-z0-9-]{2,}\.(com|net|org|in|ru|xyz|top|info|biz|co)\b)/i.test(m)) return false;
+    if (/\b(casino|betting|bet365|viagra|crypto|forex|bitcoin|porn|escort|lottery|jackpot)\b/i.test(m)) return false;
+    return true;
+  },
+  /* Returns { ok:true } or { ok:false, field, msg } */
+  check(v) {
+    if (!v.name) return { ok: false, field: 'name', msg: 'Please enter your full name.' };
+    if (!this.validName(v.name)) return { ok: false, field: 'name', msg: 'Please enter a valid full name (letters only).' };
+    if (!this.validEmail(v.email)) return { ok: false, field: 'email', msg: 'Please enter a valid email address, or leave it blank.' };
+    if (!v.phone) return { ok: false, field: 'phone', msg: 'Please enter your 10-digit mobile number.' };
+    if (!this.validPhone(this.cleanPhone(v.phone))) return { ok: false, field: 'phone', msg: 'Please enter a valid 10-digit Indian mobile number.' };
+    if (!this.validMessage(v.message)) return { ok: false, field: 'message', msg: 'Please remove links or promotional text from your message (max 300 characters).' };
+    return { ok: true };
+  }
+};
+
+/* Read / error helpers shared by both forms (p = 'm' popup, 'c' contact section) */
+const leadField = (p, k) => document.getElementById(p + '-' + k);
+function readLeadForm(p) {
+  const g = k => { const el = leadField(p, k); return el ? el.value.trim() : ''; };
+  return { name: g('name'), email: g('email'), phone: g('phone'), config: g('config'), message: g('message'), hp: g('hp') };
+}
+function clearLeadError(p) {
+  const box = leadField(p, 'error');
+  if (box) { box.textContent = ''; box.classList.remove('show'); }
+  ['name', 'email', 'phone', 'message'].forEach(k => { const el = leadField(p, k); if (el) el.classList.remove('is-invalid'); });
+}
+function showLeadError(p, field, msg) {
+  clearLeadError(p);
+  const box = leadField(p, 'error');
+  if (box) { box.textContent = msg; box.classList.add('show'); }
+  const el = leadField(p, field);
+  if (el) { el.classList.add('is-invalid'); try { el.focus(); } catch (e) {} }
+}
+['m', 'c'].forEach(p => {
+  ['name', 'email', 'phone', 'message'].forEach(k => {
+    const el = leadField(p, k);
+    if (el) el.addEventListener('input', () => clearLeadError(p));
+  });
+  const sel = leadField(p, 'config');
+  if (sel) sel.addEventListener('change', () => sel.classList.toggle('is-empty', !sel.value));
+});
+
 /* ── FORM SUBMIT (modal + contact) ── */
-async function submitForm(name, email, phone, source = 'Website Enquiry') {
+async function submitForm(name, email, phone, source = 'Website Enquiry', config = '', message = '', elapsedMs = 0) {
   // 1. Capture UTM campaign parameters from URL if present
   const urlParams = new URLSearchParams(window.location.search);
   const utmSource = urlParams.get('utm_source') || '';
@@ -2281,9 +2460,8 @@ async function submitForm(name, email, phone, source = 'Website Enquiry') {
   const utmContent = urlParams.get('utm_content') || '';
   const utmTerm = urlParams.get('utm_term') || '';
 
-  // Determine active floor plan preference if available
-  const activeTab = document.querySelector('.fp-tab.active');
-  const preference = activeTab ? activeTab.textContent.trim() : '';
+  // Map user's selected configuration to MDOC preference
+  const preference = config || '';
 
   // 2. Dispatch both MDOC CRM and email in parallel
   const mdocPromise = fetch('mdoc-lead.php', {
@@ -2297,6 +2475,10 @@ async function submitForm(name, email, phone, source = 'Website Enquiry') {
       phone: phone,
       source: source,
       preference: preference,
+      config: config,
+      message: message,
+      elapsed_ms: elapsedMs,
+      hp: '',
       utm_source: utmSource,
       utm_medium: utmMedium,
       utm_campaign: utmCampaign,
@@ -2319,17 +2501,19 @@ async function submitForm(name, email, phone, source = 'Website Enquiry') {
       Name: name,
       Email: email || 'Not Provided',
       Phone: phone,
+      Configuration: config || 'Not Specified',
+      Message: message || 'Not Provided',
       Project: 'The Curve, Virar',
       Source: source,
       Timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
     })
   }).catch(err => console.log('Mail dispatch note:', err));
 
-  // 3. Await lead capture dispatches (max 1.2s timeout), then redirect to thank-you.html
+  // 3. Await lead capture dispatches (max 1.5s timeout), then redirect to thank-you.html
   try {
     await Promise.race([
       Promise.allSettled([mdocPromise, mailPromise]),
-      new Promise(res => setTimeout(res, 1200))
+      new Promise(res => setTimeout(res, 1500))
     ]);
   } catch(e) {
     console.log(e);
@@ -2341,10 +2525,16 @@ async function submitForm(name, email, phone, source = 'Website Enquiry') {
 
 document.getElementById('modal-form').addEventListener('submit', e => {
   e.preventDefault();
-  const n = document.getElementById('m-name').value.trim();
-  const em = document.getElementById('m-email') ? document.getElementById('m-email').value.trim() : '';
-  const p = document.getElementById('m-phone').value.trim();
-  if (!n || !p) return;
+  const v = readLeadForm('m');
+
+  /* Bot traps: hidden honeypot filled, or submitted impossibly fast (<0.8s) -> silently drop */
+  const elapsed = Date.now() - modalOpenedAt;
+  if (v.hp || elapsed < 800) return;
+
+  /* Real-user validation with friendly inline message */
+  const res = LeadGuard.check(v);
+  if (!res.ok) { showLeadError('m', res.field, res.msg); return; }
+  clearLeadError('m');
 
   const willDownloadBrochure = pendingBrochureDownload;
   pendingBrochureDownload = false;
@@ -2366,21 +2556,26 @@ document.getElementById('modal-form').addEventListener('submit', e => {
   }
 
   const src = willDownloadBrochure ? 'Brochure Download Request' : 'Popup Modal (Get In Touch / Enquire / Know More)';
-  submitForm(n, em, p, src);
+  submitForm(v.name, v.email, LeadGuard.cleanPhone(v.phone), src, v.config, v.message, elapsed);
 });
 
 document.getElementById('contact-form').addEventListener('submit', e => {
   e.preventDefault();
-  const n = document.getElementById('c-name').value.trim();
-  const em = document.getElementById('c-email') ? document.getElementById('c-email').value.trim() : '';
-  const p = document.getElementById('c-phone').value.trim();
-  if (!n || !p) return;
+  const v = readLeadForm('c');
+
+  const elapsed = Date.now() - pageLoadedAt;
+  if (v.hp || elapsed < 800) return;
+
+  const res = LeadGuard.check(v);
+  if (!res.ok) { showLeadError('c', res.field, res.msg); return; }
+  clearLeadError('c');
+
   const btn = e.target.querySelector('button[type="submit"]');
   if (btn) {
     btn.disabled = true;
     btn.innerHTML = 'Submitting...';
   }
-  submitForm(n, em, p, 'Footer Contact Section (Get In Touch)');
+  submitForm(v.name, v.email, LeadGuard.cleanPhone(v.phone), 'Footer Contact Section (Get In Touch)', v.config, v.message, elapsed);
 });
 
 /* ── FAQ ACCORDION ── */
