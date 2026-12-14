@@ -994,8 +994,21 @@ select.f-input{
 select.f-input:invalid,select.f-input.is-empty{color:var(--muted)}
 select.f-input option{color:var(--dark-text)}
 textarea.f-input{resize:none;min-height:76px;line-height:1.5;display:block}
+.f-phone-wrap{position:relative;display:flex;align-items:center}
+.f-phone-prefix{
+  position:absolute;left:18px;top:50%;transform:translateY(-50%);
+  display:inline-flex;align-items:center;
+  padding-right:12px;
+  border-right:1px solid rgba(184,144,42,0.32);
+  color:var(--dark-text);font-family:var(--font-sans);
+  font-size:1.02rem;font-weight:600;letter-spacing:0.02em;
+  line-height:1.2;pointer-events:none;user-select:none;z-index:2;
+}
+.f-input.f-phone-input{padding-left:72px}
 .modal-in .f-group{margin-bottom:13px}
 .modal-in .f-input{padding:13px 18px}
+.modal-in .f-phone-prefix{left:16px;padding-right:11px}
+.modal-in .f-input.f-phone-input{padding-left:68px}
 .modal-in select.f-input{padding-right:46px}
 .modal-in .f-note{margin:12px 0 18px;font-size:0.82rem}
 .f-hp{position:absolute !important;left:-9999px !important;top:auto !important;width:1px !important;height:1px !important;overflow:hidden !important;opacity:0 !important}
@@ -1826,7 +1839,12 @@ src="https://www.facebook.com/tr?id=1821401865731380&ev=PageView&noscript=1"
       <form id="contact-form" novalidate>
         <div class="f-group"><input type="text" class="f-input" id="c-name" placeholder="Full Name" required autocomplete="name"/></div>
         <div class="f-group"><input type="email" class="f-input" id="c-email" placeholder="Your Email" autocomplete="email"/></div>
-        <div class="f-group"><input type="tel" class="f-input" id="c-phone" placeholder="Phone Number" required autocomplete="tel"/></div>
+        <div class="f-group">
+          <div class="f-phone-wrap">
+            <span class="f-phone-prefix" aria-hidden="true">+91</span>
+            <input type="tel" inputmode="numeric" class="f-input f-phone-input" id="c-phone" placeholder="10-Digit Mobile Number" required autocomplete="tel"/>
+          </div>
+        </div>
         <div class="f-group">
           <select class="f-input is-empty" id="c-config" aria-label="Interested in configuration (optional)">
             <option value="" selected>Interested In — Configuration (Optional)</option>
@@ -2042,7 +2060,10 @@ src="https://www.facebook.com/tr?id=1821401865731380&ev=PageView&noscript=1"
           <div class="f-group"><input type="text" class="f-input" id="m-name" placeholder="Full Name" required autocomplete="name"/></div>
           <div class="f-group"><input type="email" class="f-input" id="m-email" placeholder="Your Email" autocomplete="email"/></div>
           <div class="f-group">
-            <input type="tel" class="f-input" id="m-phone" placeholder="Phone Number" required autocomplete="tel"/>
+            <div class="f-phone-wrap">
+              <span class="f-phone-prefix" aria-hidden="true">+91</span>
+              <input type="tel" inputmode="numeric" class="f-input f-phone-input" id="m-phone" placeholder="10-Digit Mobile Number" required autocomplete="tel"/>
+            </div>
           </div>
           <div class="f-group">
             <select class="f-input is-empty" id="m-config" aria-label="Interested in configuration (optional)">
@@ -2441,10 +2462,26 @@ function showLeadError(p, field, msg) {
   const el = leadField(p, field);
   if (el) { el.classList.add('is-invalid'); try { el.focus(); } catch (e) {} }
 }
+function normalizePhoneInput(val) {
+  let s = String(val || '').replace(/^\+\s*91[\s\-]*/, '');
+  let d = s.replace(/\D/g, '');
+  if (d.length === 14 && d.startsWith('0091') && /^[6-9]/.test(d.slice(4))) d = d.slice(4);
+  else if (d.length === 13 && d.startsWith('091') && /^[6-9]/.test(d.slice(3))) d = d.slice(3);
+  else if (d.length === 12 && d.startsWith('91') && /^[6-9]/.test(d.slice(2))) d = d.slice(2);
+  else if (d.length === 11 && d.startsWith('0') && /^[6-9]/.test(d.slice(1))) d = d.slice(1);
+  const maxLen = d.startsWith('0091') ? 14 : d.startsWith('091') ? 13 : d.startsWith('91') ? 12 : d.startsWith('0') ? 11 : 10;
+  return d.slice(0, maxLen);
+}
 ['m', 'c'].forEach(p => {
   ['name', 'email', 'phone', 'message'].forEach(k => {
     const el = leadField(p, k);
-    if (el) el.addEventListener('input', () => clearLeadError(p));
+    if (el) el.addEventListener('input', () => {
+      if (k === 'phone') {
+        const cleaned = normalizePhoneInput(el.value);
+        if (el.value !== cleaned) el.value = cleaned;
+      }
+      clearLeadError(p);
+    });
   });
   const sel = leadField(p, 'config');
   if (sel) sel.addEventListener('change', () => sel.classList.toggle('is-empty', !sel.value));
