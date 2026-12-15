@@ -9,7 +9,7 @@ DirectoryIndex index.html
   # Never block homepage, SSL ACME challenges, or valid website pages/assets
   RewriteCond %{REQUEST_URI} !^/$
   RewriteCond %{REQUEST_URI} !^/\.well-known/ [NC]
-  RewriteCond %{REQUEST_URI} !^/(index\.html|thank-you\.html|privacy-policy\.html|terms-and-conditions\.html|mdoc-lead\.php|sitemap\.xml|robots\.txt|The-Curve-Brochure\.pdf|MahaRERA(%20|\s)QR\.png|favicon\.ico)$ [NC]
+  RewriteCond %{REQUEST_URI} !^/(index\.html|thank-you\.html|privacy-policy\.html|terms-and-conditions\.html|mdoc-lead\.php|sitemap\.xml|robots\.txt|The-Curve-Brochure\.pdf|MahaRERA(%20|\s)QR\.png|favicon\.ico|favicon\.png|apple-touch-icon\.png)$ [NC]
   RewriteCond %{REQUEST_URI} !^/(css|fonts|images|images(%20|\s)vedios|js)/ [NC]
 
   # Only trigger if the path is not a real file, directory, or symlink on disk
