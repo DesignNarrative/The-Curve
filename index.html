@@ -1145,10 +1145,10 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
 @keyframes waPing{0%{transform:scale(1);opacity:0.6}100%{transform:scale(1.9);opacity:0}}
 
 /* ══════════════════════════════════════════════════
-   CALL NOW FLOAT (above WhatsApp)
+   CALL NOW FLOAT (bottom-left, aligned with WhatsApp)
 ══════════════════════════════════════════════════ */
 .call-btn{
-  position:fixed;bottom:98px;right:28px;z-index:900;
+  position:fixed;bottom:28px;left:28px;z-index:900;
   width:56px;height:56px;border-radius:50%;
   background:linear-gradient(180deg,#FDF0D0 0%,#F2D18A 50%,#D8B263 100%);
   border:1px solid #C9A454;
@@ -1160,7 +1160,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
 .call-btn:hover{transform:scale(1.1);box-shadow:0 8px 34px rgba(216,178,99,0.7)}
 .call-btn svg{position:relative;z-index:1;transform-origin:50% 50%;animation:callRing 2.4s ease-in-out infinite}
 .call-btn-label{
-  position:absolute;right:68px;top:50%;transform:translateY(-50%);
+  position:absolute;left:68px;top:50%;transform:translateY(-50%);
   background:#1C1410;color:#F5D285;font-size:0.78rem;font-weight:600;letter-spacing:0.06em;
   padding:7px 12px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 0.25s;
 }
