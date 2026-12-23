@@ -22,7 +22,15 @@
   t.src=v;s=b.getElementsByTagName(e)[0];
   s.parentNode.insertBefore(t,s)}(window, document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '1821401865731380');
+  var _curveFbMatch = {};
+  try {
+    var _rawFb = sessionStorage.getItem('curve_fb_match') || localStorage.getItem('curve_fb_match');
+    if (_rawFb) {
+      var _parsedFb = JSON.parse(_rawFb);
+      if (_parsedFb && typeof _parsedFb === 'object') _curveFbMatch = _parsedFb;
+    }
+  } catch (e) {}
+  fbq('init', '1821401865731380', _curveFbMatch);
   fbq('track', 'PageView');
   </script>
   <!-- End Meta Pixel Code -->

@@ -22,7 +22,15 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1821401865731380');
+var _curveFbMatch = {};
+try {
+  var _rawFb = sessionStorage.getItem('curve_fb_match') || localStorage.getItem('curve_fb_match');
+  if (_rawFb) {
+    var _parsedFb = JSON.parse(_rawFb);
+    if (_parsedFb && typeof _parsedFb === 'object') _curveFbMatch = _parsedFb;
+  }
+} catch (e) {}
+fbq('init', '1821401865731380', _curveFbMatch);
 fbq('track', 'PageView');
 </script>
 <!-- End Meta Pixel Code -->
@@ -2578,6 +2586,32 @@ function normalizePhoneInput(val) {
 
 /* ── FORM SUBMIT (modal + contact) ── */
 async function submitForm(name, email, phone, source = 'Website Enquiry', config = '', message = '', elapsedMs = 0) {
+  // 0. Pass real customer fields to Meta Pixel Manual Advanced Matching (auto-hashed via SHA-256 by fbevents.js)
+  try {
+    const cleanName = String(name || '').trim().replace(/^(mr|mrs|ms|miss|dr|shri|smt)\.?\s+/iu, '');
+    const parts = cleanName.split(/\s+/).filter(Boolean);
+    const fn = (parts[0] || '').replace(/[^\p{L}\p{M}]/gu, '').toLowerCase();
+    const ln = parts.length > 1 ? parts.slice(1).join('').replace(/[^\p{L}\p{M}]/gu, '').toLowerCase() : '';
+    const cleanPh = String(phone || '').replace(/\D/g, '').slice(-10);
+    const cleanEm = String(email || '').trim().toLowerCase();
+    const fbMatch = {};
+    if (cleanEm && /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(cleanEm)) fbMatch.em = cleanEm;
+    if (/^[6-9]\d{9}$/.test(cleanPh)) {
+      fbMatch.ph = '91' + cleanPh;
+      fbMatch.country = 'in';
+    }
+    if (fn) fbMatch.fn = fn;
+    if (ln) fbMatch.ln = ln;
+    if (Object.keys(fbMatch).length > 0) {
+      const serialized = JSON.stringify(fbMatch);
+      try { sessionStorage.setItem('curve_fb_match', serialized); } catch (e) {}
+      try { localStorage.setItem('curve_fb_match', serialized); } catch (e) {}
+      if (typeof window.fbq === 'function') {
+        window.fbq('init', '1821401865731380', fbMatch);
+      }
+    }
+  } catch (fbErr) {}
+
   // 1. Capture UTM campaign parameters from URL if present
   const urlParams = new URLSearchParams(window.location.search);
   const utmSource = urlParams.get('utm_source') || '';
