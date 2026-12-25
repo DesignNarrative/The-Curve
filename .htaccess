@@ -3,6 +3,10 @@ DirectoryIndex index.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # 301 Redirect explicit /index.html requests to canonical root /
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ https://thecurvevirar.com/ [R=301,L]
+
   # Prevent re-evaluating internal error subrequests
   RewriteCond %{ENV:REDIRECT_STATUS} ^$
 
