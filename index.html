@@ -1,27 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Tag Manager & Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-THQFCTW4"></script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-6VQH6V7QJY"></script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<!-- Google Tag Manager, Google Analytics & Meta Pixel (Instant Queue + Deferred External Bundles) -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-6VQH6V7QJY');
 
-  gtag('config', 'G-6VQH6V7QJY');
-</script>
-<!-- End Google Tag Manager & Google Analytics -->
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
+!function(f,n){
+  if(f.fbq)return;
+  n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
+}(window);
 var _curveFbMatch = {};
 try {
   var _rawFb = sessionStorage.getItem('curve_fb_match') || localStorage.getItem('curve_fb_match');
@@ -32,10 +27,33 @@ try {
 } catch (e) {}
 fbq('init', '1821401865731380', _curveFbMatch);
 fbq('track', 'PageView');
+
+var _curveTrackersLoaded = false;
+window._loadCurveTrackers = function() {
+  if (_curveTrackersLoaded) return;
+  _curveTrackersLoaded = true;
+  ['scroll','wheel','mousemove','pointerdown','touchstart','keydown'].forEach(function(ev){
+    window.removeEventListener(ev, window._loadCurveTrackers);
+  });
+  [
+    'https://www.googletagmanager.com/gtm.js?id=GTM-THQFCTW4',
+    'https://www.googletagmanager.com/gtag/js?id=G-6VQH6V7QJY',
+    'https://connect.facebook.net/en_US/fbevents.js'
+  ].forEach(function(src){
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = src;
+    document.head.appendChild(s);
+  });
+};
+['scroll','wheel','mousemove','pointerdown','touchstart','keydown'].forEach(function(ev){
+  window.addEventListener(ev, window._loadCurveTrackers, {once:true, passive:true});
+});
+window.addEventListener('load', function(){
+  setTimeout(window._loadCurveTrackers, 6500);
+});
 </script>
-<!-- End Meta Pixel Code -->
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<!-- End Google Tag Manager, Google Analytics & Meta Pixel -->
 <meta name="description" content="The Curve Virar — 33-storey luxury residential towers by Abhinav Group. 2 & 3 BHK homes. RERA: PR1240002600667"/>
 <title>The Curve Virar — Luxury Residences | Abhinav Group</title>
 <link rel="canonical" href="https://thecurvevirar.com/" />
@@ -1562,7 +1580,7 @@ src="https://www.facebook.com/tr?id=1821401865731380&ev=PageView&noscript=1"
 <!-- ═══════════════════ NAVBAR ═══════════════════ -->
 <nav id="navbar" class="on-video">
   <a href="https://abhinavgroup.co.in/" class="nav-logo">
-    <img src="images vedios/Abhinav Group logo.webp" alt="Abhinav Group" loading="eager" width="356" height="360" decoding="async"/>
+    <img src="images vedios/Abhinav Group logo.webp" alt="Abhinav Group" loading="eager" width="152" height="154" decoding="async"/>
   </a>
   <ul class="nav-links">
     <li><a href="https://abhinavgroup.co.in/">Home</a></li>
@@ -1599,10 +1617,13 @@ src="https://www.facebook.com/tr?id=1821401865731380&ev=PageView&noscript=1"
 <main>
 <!-- ═══════════════════ HERO ═══════════════════ -->
 <section id="hero">
-  <video class="hero-video" muted loop playsinline preload="none" poster="images vedios/Skyline Garden Rooftop Retreat.webp">
+  <video class="hero-video" muted loop playsinline preload="none">
     <source data-src="images vedios/Generate_time-lapse_video.mp4" type="video/mp4"/>
   </video>
-  <img src="images vedios/The Curve_ Crown of Grandeur.webp" class="hero-mobile-img" alt="The Curve — Crown of Grandeur" loading="eager" width="828" height="1471" fetchpriority="high" decoding="sync"/>
+  <picture style="display:contents">
+    <source media="(min-width: 769px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1" height="1"/>
+    <img src="images vedios/The Curve_ Crown of Grandeur.webp" class="hero-mobile-img" alt="The Curve — Crown of Grandeur" loading="eager" width="720" height="1279" fetchpriority="high" decoding="sync"/>
+  </picture>
   <div class="hero-ov1"></div>
 
   <!-- Top Center 3D Luxury Text In One Line -->
@@ -1612,12 +1633,18 @@ src="https://www.facebook.com/tr?id=1821401865731380&ev=PageView&noscript=1"
 
   <!-- Top Right MahaRERA Badge Below Enquire Now Button -->
   <div class="hero-top-badge" title="MahaRERA Registration & QR Code">
-    <img src="images vedios/Maharashtra Registration Label with QR Code.webp" alt="Maharashtra Registration Label with QR Code" loading="lazy" width="1085" height="362" decoding="async"/>
+    <picture style="display:contents">
+      <source media="(max-width: 768px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1" height="1"/>
+      <img src="images vedios/Maharashtra Registration Label with QR Code.webp" alt="Maharashtra Registration Label with QR Code" loading="eager" width="520" height="174" decoding="async"/>
+    </picture>
   </div>
 
   <!-- Mid Center Right Luxury Emblem -->
   <div class="hero-emblem-right">
-    <img src="images vedios/Crown Curve Luxury Emblem.webp" alt="Crown Curve Luxury Emblem" loading="lazy" width="900" height="600" decoding="async"/>
+    <picture style="display:contents">
+      <source media="(max-width: 768px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1" height="1"/>
+      <img src="images vedios/Crown Curve Luxury Emblem.webp" alt="Crown Curve Luxury Emblem" loading="eager" width="480" height="320" decoding="async"/>
+    </picture>
   </div>
 
 
@@ -1716,9 +1743,9 @@ src="https://www.facebook.com/tr?id=1821401865731380&ev=PageView&noscript=1"
 
 <!-- ═══════════════════ AMENITY PLAZA ═══════════════════ -->
 <section id="plaza">
-  <picture class="plaza-picture">
-    <source media="(max-width: 768px)" srcset="images vedios/Curved Rooftop Garden Over the City.webp" width="828" height="1470">
-    <img src="images vedios/Skyline Garden Rooftop Retreat.webp" class="plaza-img" alt="A World Above Ordinary" loading="lazy" width="1672" height="941" decoding="async"/>
+  <picture class="plaza-picture" id="plaza-picture">
+    <source media="(max-width: 768px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-srcset="images vedios/Curved Rooftop Garden Over the City.webp" width="720" height="1279">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="images vedios/Skyline Garden Rooftop Retreat.webp" class="plaza-img" alt="A World Above Ordinary" loading="lazy" width="1536" height="864" decoding="async"/>
   </picture>
   <div class="plaza-ov"></div>
   <div class="plaza-content">
@@ -1750,25 +1777,25 @@ src="https://www.facebook.com/tr?id=1821401865731380&ev=PageView&noscript=1"
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="15 18 9 12 15 6"></polyline></svg>
       </button>
       <div class="am-track" id="t-ground">
-        <div class="am-card"><img src="images vedios/Amenities/Modern Cantilevered Clubhouse Amid Towers.webp" alt="Club House" loading="lazy" width="840" height="791" decoding="async"/><div class="am-label">Club House</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Symmetrical Luxury Waterfall Entrance.webp" alt="Aqua Hub" loading="lazy" width="840" height="801" decoding="async"/><div class="am-label">Aqua Hub</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Sunny Urban Playground Courtyard.webp" alt="Adventure Zone" loading="lazy" width="840" height="786" decoding="async"/><div class="am-label">Adventure Zone</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Elegant Fifth Birthday Celebration Hall.webp" alt="Grand Ballroom" loading="lazy" width="840" height="787" decoding="async"/><div class="am-label">Grand Ballroom</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Modern Courtyard with Lush Landscaping.webp" alt="Outdoor Gathering Lawn" loading="lazy" width="840" height="784" decoding="async"/><div class="am-label">Outdoor Gathering Lawn</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Modern Warm-Lit Gym Interior.webp" alt="Fitness Zone" loading="lazy" width="840" height="783" decoding="async"/><div class="am-label">Fitness Zone</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Sunlit Modern Building and Landscaped Plaza.webp" alt="Walking Track" loading="lazy" width="840" height="778" decoding="async"/><div class="am-label">Walking Track</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Sunlit Indoor Paddle Court Duo.webp" alt="Badminton Court" loading="lazy" width="840" height="813" decoding="async"/><div class="am-label">Badminton Court</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Sunlit Modern Living Room with Greenery.webp" alt="Social Lounge" loading="lazy" width="822" height="840" decoding="async"/><div class="am-label">Social Lounge</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Modern Cantilevered Clubhouse Amid Towers.webp" alt="Club House" loading="lazy" width="580" height="546" decoding="async"/><div class="am-label">Club House</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Symmetrical Luxury Waterfall Entrance.webp" alt="Aqua Hub" loading="lazy" width="580" height="553" decoding="async"/><div class="am-label">Aqua Hub</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Sunny Urban Playground Courtyard.webp" alt="Adventure Zone" loading="lazy" width="580" height="543" decoding="async"/><div class="am-label">Adventure Zone</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Elegant Fifth Birthday Celebration Hall.webp" alt="Grand Ballroom" loading="lazy" width="580" height="543" decoding="async"/><div class="am-label">Grand Ballroom</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Modern Courtyard with Lush Landscaping.webp" alt="Outdoor Gathering Lawn" loading="lazy" width="580" height="542" decoding="async"/><div class="am-label">Outdoor Gathering Lawn</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Modern Warm-Lit Gym Interior.webp" alt="Fitness Zone" loading="lazy" width="580" height="541" decoding="async"/><div class="am-label">Fitness Zone</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Sunlit Modern Building and Landscaped Plaza.webp" alt="Walking Track" loading="lazy" width="580" height="537" decoding="async"/><div class="am-label">Walking Track</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Sunlit Indoor Paddle Court Duo.webp" alt="Badminton Court" loading="lazy" width="580" height="561" decoding="async"/><div class="am-label">Badminton Court</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Sunlit Modern Living Room with Greenery.webp" alt="Social Lounge" loading="lazy" width="568" height="580" decoding="async"/><div class="am-label">Social Lounge</div></div>
         <!-- Duplicate -->
-        <div class="am-card"><img src="images vedios/Amenities/Modern Cantilevered Clubhouse Amid Towers.webp" alt="Club House" loading="lazy" width="840" height="791" decoding="async"/><div class="am-label">Club House</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Symmetrical Luxury Waterfall Entrance.webp" alt="Aqua Hub" loading="lazy" width="840" height="801" decoding="async"/><div class="am-label">Aqua Hub</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Sunny Urban Playground Courtyard.webp" alt="Adventure Zone" loading="lazy" width="840" height="786" decoding="async"/><div class="am-label">Adventure Zone</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Elegant Fifth Birthday Celebration Hall.webp" alt="Grand Ballroom" loading="lazy" width="840" height="787" decoding="async"/><div class="am-label">Grand Ballroom</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Modern Courtyard with Lush Landscaping.webp" alt="Outdoor Gathering Lawn" loading="lazy" width="840" height="784" decoding="async"/><div class="am-label">Outdoor Gathering Lawn</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Modern Warm-Lit Gym Interior.webp" alt="Fitness Zone" loading="lazy" width="840" height="783" decoding="async"/><div class="am-label">Fitness Zone</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Sunlit Modern Building and Landscaped Plaza.webp" alt="Walking Track" loading="lazy" width="840" height="778" decoding="async"/><div class="am-label">Walking Track</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Sunlit Indoor Paddle Court Duo.webp" alt="Badminton Court" loading="lazy" width="840" height="813" decoding="async"/><div class="am-label">Badminton Court</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Sunlit Modern Living Room with Greenery.webp" alt="Social Lounge" loading="lazy" width="822" height="840" decoding="async"/><div class="am-label">Social Lounge</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Modern Cantilevered Clubhouse Amid Towers.webp" alt="Club House" loading="lazy" width="580" height="546" decoding="async"/><div class="am-label">Club House</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Symmetrical Luxury Waterfall Entrance.webp" alt="Aqua Hub" loading="lazy" width="580" height="553" decoding="async"/><div class="am-label">Aqua Hub</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Sunny Urban Playground Courtyard.webp" alt="Adventure Zone" loading="lazy" width="580" height="543" decoding="async"/><div class="am-label">Adventure Zone</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Elegant Fifth Birthday Celebration Hall.webp" alt="Grand Ballroom" loading="lazy" width="580" height="543" decoding="async"/><div class="am-label">Grand Ballroom</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Modern Courtyard with Lush Landscaping.webp" alt="Outdoor Gathering Lawn" loading="lazy" width="580" height="542" decoding="async"/><div class="am-label">Outdoor Gathering Lawn</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Modern Warm-Lit Gym Interior.webp" alt="Fitness Zone" loading="lazy" width="580" height="541" decoding="async"/><div class="am-label">Fitness Zone</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Sunlit Modern Building and Landscaped Plaza.webp" alt="Walking Track" loading="lazy" width="580" height="537" decoding="async"/><div class="am-label">Walking Track</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Sunlit Indoor Paddle Court Duo.webp" alt="Badminton Court" loading="lazy" width="580" height="561" decoding="async"/><div class="am-label">Badminton Court</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Sunlit Modern Living Room with Greenery.webp" alt="Social Lounge" loading="lazy" width="568" height="580" decoding="async"/><div class="am-label">Social Lounge</div></div>
       </div>
       <button class="am-side-arr next" id="g-next" aria-label="Next amenity">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="9 18 15 12 9 6"></polyline></svg>
@@ -1783,25 +1810,25 @@ src="https://www.facebook.com/tr?id=1821401865731380&ev=PageView&noscript=1"
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="15 18 9 12 15 6"></polyline></svg>
       </button>
       <div class="am-track" id="t-terrace">
-        <div class="am-card"><img src="images vedios/Amenities/Modern Lounge with Billiards and Chess.webp" alt="Game Lounge" loading="lazy" width="840" height="814" decoding="async"/><div class="am-label">Game Lounge</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Sunlit Modern Dance Studio.webp" alt="Wellness Studio" loading="lazy" width="840" height="809" decoding="async"/><div class="am-label">Wellness Studio</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Sunlit Scandinavian Playroom with Family.webp" alt="Little Nest" loading="lazy" width="840" height="805" decoding="async"/><div class="am-label">Little Nest</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Lush Modern Workspace by the Windows.webp" alt="Work Studio" loading="lazy" width="822" height="840" decoding="async"/><div class="am-label">Work Studio</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Twilight Pavilion Dining Conversation.webp" alt="Outdoor Dining" loading="lazy" width="821" height="840" decoding="async"/><div class="am-label">Outdoor Dining</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Twilight Rooftop Lounge with Glowing Pergolas.webp" alt="The Circle" loading="lazy" width="823" height="840" decoding="async"/><div class="am-label">The Circle</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Twilight Rooftop Courtyard Gathering.webp" alt="Chill Deck" loading="lazy" width="840" height="840" decoding="async"/><div class="am-label">Chill Deck</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Modern Rooftop Cinema at Dusk.webp" alt="Open Air Theatre" loading="lazy" width="840" height="821" decoding="async"/><div class="am-label">Open Air Theatre</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Stargazing Together on the Rooftop.webp" alt="Star Gazing Deck" loading="lazy" width="840" height="840" decoding="async"/><div class="am-label">Star Gazing Deck</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Modern Lounge with Billiards and Chess.webp" alt="Game Lounge" loading="lazy" width="580" height="562" decoding="async"/><div class="am-label">Game Lounge</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Sunlit Modern Dance Studio.webp" alt="Wellness Studio" loading="lazy" width="580" height="559" decoding="async"/><div class="am-label">Wellness Studio</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Sunlit Scandinavian Playroom with Family.webp" alt="Little Nest" loading="lazy" width="580" height="556" decoding="async"/><div class="am-label">Little Nest</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Lush Modern Workspace by the Windows.webp" alt="Work Studio" loading="lazy" width="568" height="580" decoding="async"/><div class="am-label">Work Studio</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Twilight Pavilion Dining Conversation.webp" alt="Outdoor Dining" loading="lazy" width="567" height="580" decoding="async"/><div class="am-label">Outdoor Dining</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Twilight Rooftop Lounge with Glowing Pergolas.webp" alt="The Circle" loading="lazy" width="568" height="580" decoding="async"/><div class="am-label">The Circle</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Twilight Rooftop Courtyard Gathering.webp" alt="Chill Deck" loading="lazy" width="580" height="580" decoding="async"/><div class="am-label">Chill Deck</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Modern Rooftop Cinema at Dusk.webp" alt="Open Air Theatre" loading="lazy" width="580" height="567" decoding="async"/><div class="am-label">Open Air Theatre</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Stargazing Together on the Rooftop.webp" alt="Star Gazing Deck" loading="lazy" width="580" height="580" decoding="async"/><div class="am-label">Star Gazing Deck</div></div>
         <!-- Duplicate -->
-        <div class="am-card"><img src="images vedios/Amenities/Modern Lounge with Billiards and Chess.webp" alt="Game Lounge" loading="lazy" width="840" height="814" decoding="async"/><div class="am-label">Game Lounge</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Sunlit Modern Dance Studio.webp" alt="Wellness Studio" loading="lazy" width="840" height="809" decoding="async"/><div class="am-label">Wellness Studio</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Sunlit Scandinavian Playroom with Family.webp" alt="Little Nest" loading="lazy" width="840" height="805" decoding="async"/><div class="am-label">Little Nest</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Lush Modern Workspace by the Windows.webp" alt="Work Studio" loading="lazy" width="822" height="840" decoding="async"/><div class="am-label">Work Studio</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Twilight Pavilion Dining Conversation.webp" alt="Outdoor Dining" loading="lazy" width="821" height="840" decoding="async"/><div class="am-label">Outdoor Dining</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Twilight Rooftop Lounge with Glowing Pergolas.webp" alt="The Circle" loading="lazy" width="823" height="840" decoding="async"/><div class="am-label">The Circle</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Twilight Rooftop Courtyard Gathering.webp" alt="Chill Deck" loading="lazy" width="840" height="840" decoding="async"/><div class="am-label">Chill Deck</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Modern Rooftop Cinema at Dusk.webp" alt="Open Air Theatre" loading="lazy" width="840" height="821" decoding="async"/><div class="am-label">Open Air Theatre</div></div>
-        <div class="am-card"><img src="images vedios/Amenities/Stargazing Together on the Rooftop.webp" alt="Star Gazing Deck" loading="lazy" width="840" height="840" decoding="async"/><div class="am-label">Star Gazing Deck</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Modern Lounge with Billiards and Chess.webp" alt="Game Lounge" loading="lazy" width="580" height="562" decoding="async"/><div class="am-label">Game Lounge</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Sunlit Modern Dance Studio.webp" alt="Wellness Studio" loading="lazy" width="580" height="559" decoding="async"/><div class="am-label">Wellness Studio</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Sunlit Scandinavian Playroom with Family.webp" alt="Little Nest" loading="lazy" width="580" height="556" decoding="async"/><div class="am-label">Little Nest</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Lush Modern Workspace by the Windows.webp" alt="Work Studio" loading="lazy" width="568" height="580" decoding="async"/><div class="am-label">Work Studio</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Twilight Pavilion Dining Conversation.webp" alt="Outdoor Dining" loading="lazy" width="567" height="580" decoding="async"/><div class="am-label">Outdoor Dining</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Twilight Rooftop Lounge with Glowing Pergolas.webp" alt="The Circle" loading="lazy" width="568" height="580" decoding="async"/><div class="am-label">The Circle</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Twilight Rooftop Courtyard Gathering.webp" alt="Chill Deck" loading="lazy" width="580" height="580" decoding="async"/><div class="am-label">Chill Deck</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Modern Rooftop Cinema at Dusk.webp" alt="Open Air Theatre" loading="lazy" width="580" height="567" decoding="async"/><div class="am-label">Open Air Theatre</div></div>
+        <div class="am-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-am-src="images vedios/Amenities/Stargazing Together on the Rooftop.webp" alt="Star Gazing Deck" loading="lazy" width="580" height="580" decoding="async"/><div class="am-label">Star Gazing Deck</div></div>
       </div>
       <button class="am-side-arr next" id="t-next" aria-label="Next amenity">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="9 18 15 12 9 6"></polyline></svg>
@@ -1830,7 +1857,7 @@ src="https://www.facebook.com/tr?id=1821401865731380&ev=PageView&noscript=1"
     <div class="fp-layout">
       <!-- Viewer -->
       <div class="fp-viewer rev-l" id="fp-viewer">
-        <img src="images vedios/2BHK.webp" class="fp-img fade-in" id="fp-img" alt="2 BHK Floor Plan" loading="lazy" width="1337" height="1176" decoding="async"/>
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="images vedios/2BHK.webp" class="fp-img fade-in" id="fp-img" alt="2 BHK Floor Plan" loading="lazy" width="1200" height="1055" decoding="async"/>
         <div class="fp-blur-overlay" id="fp-blur-overlay">
           <button class="btn-dark-lux" id="fp-know-more">Know More</button>
         </div>
@@ -1888,7 +1915,7 @@ src="https://www.facebook.com/tr?id=1821401865731380&ev=PageView&noscript=1"
 
     <div class="loc-map-col rev-r">
       <figure class="loc-map-wrap">
-        <img src="images vedios/Golden-Hour Virar Luxury Location Map.webp" class="loc-map-img" alt="The Curve Virar Location" loading="lazy" width="1536" height="1024" decoding="async"/>
+        <img src="images vedios/Golden-Hour Virar Luxury Location Map.webp" class="loc-map-img" alt="The Curve Virar Location" loading="lazy" width="1200" height="800" decoding="async"/>
         <div class="loc-map-overlay"></div>
         <a href="https://www.google.com/maps?cid=4460905537054788015&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF" target="_blank" rel="noopener" class="btn-3d-gold loc-map-btn">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="margin-right:8px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -1922,7 +1949,7 @@ src="https://www.facebook.com/tr?id=1821401865731380&ev=PageView&noscript=1"
       </div>
     </div>
     <figure class="dev-img-wrap rev-r">
-      <img src="images vedios/Abhinav Group Luxury Property Showcase.webp" class="dev-img" alt="Abhinav Group Luxury Property Showcase" loading="lazy" width="1672" height="941" decoding="async"/>
+      <img src="images vedios/Abhinav Group Luxury Property Showcase.webp" class="dev-img" alt="Abhinav Group Luxury Property Showcase" loading="lazy" width="1200" height="675" decoding="async"/>
     </figure>
   </div>
 </section>
@@ -1956,7 +1983,7 @@ src="https://www.facebook.com/tr?id=1821401865731380&ev=PageView&noscript=1"
 <section id="contact" class="sec sec-white">
   <div class="contact-grid">
     <div>
-      <img src="images vedios/Crown Curve Luxury Emblem.webp" class="contact-logo rev" alt="The Curve" loading="lazy" width="900" height="600" decoding="async"/>
+      <img src="images vedios/Crown Curve Luxury Emblem.webp" class="contact-logo rev" alt="The Curve" loading="lazy" width="480" height="320" decoding="async"/>
       <div class="rera-row rev d1">
         <div class="qr-box"><img src="MahaRERA QR.webp" alt="MahaRERA QR Code" loading="lazy" width="95" height="96" decoding="async"/></div>
         <div>
@@ -2307,6 +2334,40 @@ if (ytIframe && 'IntersectionObserver' in window) {
   ytIframe.src = ytIframe.getAttribute('data-yt-src');
 }
 
+/* ── DEFERRED SECTION IMAGE LOADER (prevents Slow-4G below-fold prefetch from competing with Hero LCP) ── */
+function hydrateLazySection(container) {
+  if (!container) return;
+  container.querySelectorAll('source[data-lazy-srcset]').forEach(s => {
+    const val = s.getAttribute('data-lazy-srcset');
+    if (val) { s.srcset = val; s.removeAttribute('data-lazy-srcset'); }
+  });
+  container.querySelectorAll('img[data-lazy-src], img[data-am-src]').forEach(img => {
+    const val = img.getAttribute('data-lazy-src') || img.getAttribute('data-am-src');
+    if (val) {
+      img.src = val;
+      img.removeAttribute('data-lazy-src');
+      img.removeAttribute('data-am-src');
+    }
+  });
+}
+['plaza', 'amenities', 'floorplans'].forEach(secId => {
+  const secEl = document.getElementById(secId);
+  if (!secEl) return;
+  if ('IntersectionObserver' in window) {
+    const secObs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          hydrateLazySection(secEl);
+          secObs.disconnect();
+        }
+      });
+    }, { rootMargin: '500px 0px' });
+    secObs.observe(secEl);
+  } else {
+    hydrateLazySection(secEl);
+  }
+});
+
 /* ── NAVBAR ── */
 const nav = document.getElementById('navbar');
 window.addEventListener('scroll', () => {
@@ -2498,7 +2559,7 @@ function switchPlan(key) {
   if (!p || !img) return;
   img.classList.remove('fade-in'); img.classList.add('fade-out');
   setTimeout(() => {
-    img.src = p.img; img.alt = p.type + ' Floor Plan';
+    img.removeAttribute('data-lazy-src'); img.src = p.img; img.alt = p.type + ' Floor Plan';
     const typeEl = document.getElementById('fp-type');
     const subEl = document.getElementById('fp-sub');
     if (typeEl) typeEl.textContent = p.type;
@@ -2708,6 +2769,7 @@ function normalizePhoneInput(val) {
 
 /* ── FORM SUBMIT (modal + contact) ── */
 async function submitForm(name, email, phone, source = 'Website Enquiry', config = '', message = '', elapsedMs = 0) {
+  if (typeof window._loadCurveTrackers === 'function') window._loadCurveTrackers();
   // 0. Pass real customer fields to Meta Pixel Manual Advanced Matching (auto-hashed via SHA-256 by fbevents.js)
   try {
     const cleanName = String(name || '').trim().replace(/^(mr|mrs|ms|miss|dr|shri|smt)\.?\s+/iu, '');
