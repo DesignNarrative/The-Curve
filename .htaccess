@@ -13,7 +13,7 @@ DirectoryIndex index.html
   # Never block homepage, SSL ACME challenges, or valid website pages/assets
   RewriteCond %{REQUEST_URI} !^/$
   RewriteCond %{REQUEST_URI} !^/\.well-known/ [NC]
-  RewriteCond %{REQUEST_URI} !^/(index\.html|thank-you\.html|privacy-policy\.html|terms-and-conditions\.html|mdoc-lead\.php|sitemap\.xml|robots\.txt|The-Curve-Brochure\.pdf|MahaRERA(%20|\s)QR\.png|favicon\.ico|favicon\.png|apple-touch-icon\.png)$ [NC]
+  RewriteCond %{REQUEST_URI} !^/(index\.html|thank-you\.html|privacy-policy\.html|terms-and-conditions\.html|mdoc-lead\.php|sitemap\.xml|robots\.txt|The-Curve-Brochure\.pdf|MahaRERA(%20|\s)QR\.(png|webp)|favicon\.ico|favicon\.png|apple-touch-icon\.png)$ [NC]
   RewriteCond %{REQUEST_URI} !^/(css|fonts|images|images(%20|\s)vedios|js)/ [NC]
 
   # Only trigger if the path is not a real file, directory, or symlink on disk
@@ -23,4 +23,31 @@ DirectoryIndex index.html
 
   # Permanently remove (410 Gone) legacy deleted/spam URLs from search indexes
   RewriteRule ^ - [G,L]
+</IfModule>
+
+# Browser Caching for Static Media & Fonts (1 Year)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/gif "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType video/mp4 "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType font/woff "access plus 1 year"
+  ExpiresByType font/ttf "access plus 1 year"
+  ExpiresByType application/pdf "access plus 30 days"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(webp|png|jpe?g|gif|svg|ico|mp4|woff2?|ttf|eot)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+# Gzip / Deflate Compression for Text Assets
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json image/svg+xml
 </IfModule>
